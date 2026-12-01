@@ -20,7 +20,11 @@ jobs:
       - name: Commit identity
         run: |
           set -euo pipefail
-          bad="$(git log --format='%ae%n%ce' | sort -u | grep -v 'users\.noreply\.github\.com' || true)"
+          # Allowed: the per-user noreply address (ID+login@users.noreply.github.com)
+          # and GitHub's own automation identity (noreply@github.com), which is
+          # what commits made from the web UI on your behalf carry.
+          allow='(@users\.noreply\.github\.com|^noreply@github\.com)$'
+          bad="$(git log --format='%ae%n%ce' | sort -u | grep -vE "$allow" || true)"
           if [ -n "$bad" ]; then
             echo "::error::commit metadata exposes a personal email address"
             echo "$bad"
