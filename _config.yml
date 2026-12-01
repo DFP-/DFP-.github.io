@@ -1,0 +1,36 @@
+title: DFP.CLUB
+tagline: because I have a domain name and routing stuff to my home lan is scary
+description: because I have a domain name and routing stuff to my home lan is scary
+url: https://dfp.club
+baseurl: ""
+lang: en
+timezone: America/New_York
+
+author:
+  name: David Phipps
+
+permalink: /:year/:month/:slug/
+
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap
+
+feed:
+  posts_limit: 20
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+
+exclude:
+  - README.md
+  - AGENTS.md
+  - CLAUDE.md
+  - private
+  - notes-local
+  - Gemfile
+  - Gemfile.lock
+  - vendor

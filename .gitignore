@@ -1,0 +1,29 @@
+# Local-only agent and ops notes — never published, never committed.
+# The repository is public, so anything tracked here is world-readable
+# via the GitHub UI, API, code search, clones and archives.
+AGENTS.md
+CLAUDE.md
+private/
+notes-local/
+*.local.md
+
+# Drafts: Jekyll leaves these out of the build, but a tracked draft is still
+# readable in a public repo. Keep drafts out of the repo entirely.
+_drafts/
+drafts/
+
+# Local build output
+_site/
+.jekyll-cache/
+.sass-cache/
+
+# Secrets, just in case
+.env
+.env.*
+
+# Editor and OS noise
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/

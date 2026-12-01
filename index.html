@@ -1,0 +1,21 @@
+---
+layout: default
+---
+{% if site.posts.size > 0 %}
+<ul class="posts">
+  {% for post in site.posts %}
+  <li class="card{% if forloop.first %} card--lead{% endif %}">
+    <a class="card-link" href="{{ post.url | relative_url }}">
+      {% if post.image %}<div class="thumb" style="background-image:url('{{ post.image | relative_url }}')"></div>{% endif %}
+      <div class="card-body">
+        <h2 class="card-title">{{ post.title }}</h2>
+        {% if post.summary %}<p class="card-summary">{{ post.summary }}</p>{% endif %}
+        <time class="card-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d %B %Y" }}</time>
+      </div>
+    </a>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="empty">Nothing published yet. There is an <a href="/about/">about page</a>, at least.</p>
+{% endif %}
